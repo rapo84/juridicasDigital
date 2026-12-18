@@ -1,0 +1,18 @@
+/* Estilos globales mínimos. Sustitúyelos (o añade Tailwind: `npm run astro add tailwind`). */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  --color-acento: #4f46e5;
+}
+body { margin: 0; }
+.site-header, main, .site-footer { max-width: 760px; margin: 0 auto; padding: 1rem; }
+.site-header nav { display: flex; justify-content: space-between; align-items: center; }
+.site-header ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+a { color: var(--color-acento); }
+a[aria-current='page'] { font-weight: 700; }
+.logo { font-weight: 700; text-decoration: none; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; }
+.nota { background: #eef2ff; border-left: 4px solid var(--color-acento); padding: 0.5rem 1rem; font-size: 0.9rem; }
+.site-footer { color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; margin-top: 2rem; }

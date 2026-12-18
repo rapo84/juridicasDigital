@@ -1,0 +1,81 @@
+---
+// Plantilla común de todas las páginas: aquí vive TODO el SEO técnico.
+import '../styles/global.css';
+import { site } from '../config/site';
+import { absoluteUrl } from '../lib/seo';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  /** Título único de la página. Sin él se usa solo el nombre del sitio. */
+  title?: string;
+  /** Descripción única de la página (120-160 caracteres). */
+  description?: string;
+  /** Imagen para compartir (ruta de /public o URL absoluta). */
+  image?: string;
+  /** og:type */
+  type?: 'website' | 'article';
+  /** true = no indexar (errores, páginas privadas, demos). */
+  noindex?: boolean;
+  /** Datos estructurados (uno o varios objetos schema.org). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.defaultImage,
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const tituloCompleto = title ? `${title} | ${site.name}` : site.name;
+const canonical = absoluteUrl(Astro.url.pathname); // URL "oficial" de esta página
+const imagen = new URL(image, site.url).href; // OG exige URL absoluta
+const listaJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:locale" content={site.ogLocale} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagen} />
+    {site.twitter && <meta name="twitter:site" content={site.twitter} />}
+
+    {listaJsonLd.map((data) => <JsonLd data={data} />)}
+    <slot name="head" />
+  </head>
+
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

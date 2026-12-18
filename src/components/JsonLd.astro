@@ -1,0 +1,11 @@
+---
+// Inserta datos estructurados (schema.org). Deben coincidir con el contenido visible.
+interface Props {
+  data: Record<string, unknown>;
+}
+const { data } = Astro.props;
+// Escapamos "<" para que ningún texto pueda cerrar la etiqueta <script>.
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

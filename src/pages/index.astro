@@ -1,0 +1,15 @@
+---
+// Página ESTÁTICA (SSG): se genera en el build. Es el modo por defecto.
+import Base from '../layouts/Base.astro';
+import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
+---
+
+<Base
+  title="Inicio"
+  description="Descripción única de la página de inicio (120-160 caracteres)."
+  jsonLd={[organizationJsonLd(), websiteJsonLd()]}
+>
+  <!-- Un único <h1> por página -->
+  <h1>Título principal</h1>
+  <p>Contenido de la página de inicio. Esta página es estática (SSG).</p>
+</Base>
