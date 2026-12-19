@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+---
+
+<Base title="Aviso legal" description="Aviso legal de Jurídicas Digital: la información del sitio es orientativa y no sustituye una asesoría personalizada.">
+  <div class="wrap page-hero prose">
+    <h1>Aviso legal</h1>
+    <p class="muted">Borrador pendiente de revisión por el equipo jurídico.</p>
+    <h2>Carácter orientativo</h2>
+    <p>La información publicada en este sitio es orientativa y general. No constituye asesoría legal ni sustituye una asesoría personalizada de un abogado sobre tu caso concreto.</p>
+    <h2>Sin promesa de resultados</h2>
+    <p>Ningún contenido de este sitio garantiza resultados. Cada caso se evalúa de forma individual.</p>
+    <h2>Relación abogado-cliente</h2>
+    <p>La relación profesional se establece únicamente cuando se acuerdan por escrito los términos y honorarios del servicio.</p>
+    <h2>Contacto</h2>
+    <p>{site.name} · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+  </div>
+</Base>

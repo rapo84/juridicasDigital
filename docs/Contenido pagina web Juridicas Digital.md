@@ -93,8 +93,8 @@ Sí. Todo lo que nos cuentes está protegido por el secreto profesional.
 
 | Canal | Dato |
 | --- | --- |
-| Teléfono y WhatsApp | +58 426-229-2862 |
-| Enlace del botón de WhatsApp https://wa.me/584262292862? | text=Hola,%20quiero%20hacer%20una%20consu |
+| Teléfono y WhatsApp | +58 4148209860 |
+| Enlace del botón de WhatsApp https://wa.me/584148209860? | text=Hola,%20quiero%20hacer%20una%20consu |
 |   | lta%20legal |
 | Correo Oficina | juridicasdigital@gmail.com Caracas, Distrito Capital |
 | Atención en línea | Toda Venezuela |
@@ -213,7 +213,7 @@ Logo principal Jurídicas Digital
 Resumen de datos clave
 
 Lema: La solución jurídica a tu problema. Asistencia legal inmediata.
-Teléfono y WhatsApp: +58 426-229-2862
+Teléfono y WhatsApp: +58 414-820-9860
 Correo: juridicasdigital@gmail.com
 Oficina: Caracas, Distrito Capital. Atención en línea en toda Venezuela, 24/7. Primera consulta gratuita.
 Colores: negro #0A0A0A, plateado (degradado #FFFFFF / #C9CCD1 / #7A7F85 / #E6E8EA), plateado oscuro #8C9196 y blanco #FFFFFF.

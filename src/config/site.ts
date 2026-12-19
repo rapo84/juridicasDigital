@@ -1,53 +1,65 @@
 // =============================================================================
 // src/config/site.ts — ÚNICO sitio donde se configura la web
 // =============================================================================
-// Al crear una web nueva a partir de esta plantilla, edita SOLO este archivo
-// (más los textos de las páginas y las imágenes de /public).
 // Lo usan: el layout (SEO), la cabecera/pie, robots.txt, llms.txt y el sitemap.
 
+const whatsappNumber = '584148209860';
+
 export const site = {
-  /** Nombre del sitio: aparece en <title>, Open Graph y JSON-LD. */
-  name: 'Nombre del sitio',
+  name: 'Jurídicas Digital',
 
-  /** Dominio público FINAL, sin "/" al final. Necesario para canonical, sitemap y OG. */
-  url: 'https://www.ejemplo.com',
+  /** Dominio público final, sin "/" al final. */
+  url: 'https://www.juridicasdigital.com',
 
-  /** Descripción por defecto (las páginas pueden sobrescribirla). 120-160 caracteres. */
-  description: 'Descripción breve y única de lo que ofrece este sitio web.',
+  tagline: 'La solución jurídica a tu problema.',
+  subtitle: 'Asistencia legal inmediata.',
 
-  /** Idioma del sitio (atributo lang) y locale de Open Graph. */
+  description:
+    'Equipo de abogados especialistas en Derecho Penal, Civil, Funcionarial, Mercantil, Laboral, Administrativo y de Familia. Primera consulta gratuita, en línea o en Caracas.',
+
   lang: 'es',
-  ogLocale: 'es_ES',
-
-  /** Imagen por defecto al compartir en redes (1200x630 px, en /public). */
+  ogLocale: 'es_VE',
   defaultImage: '/og-default.png',
-
-  /** Logo para JSON-LD (en /public). */
-  logo: '/favicon.svg',
-
-  /** Usuario de X/Twitter, p. ej. '@miusuario'. Vacío = no se añade. */
+  logo: '/logo-placeholder.svg',
   twitter: '',
 
-  /** Menú principal: lo usan la cabecera y llms.txt. */
-  nav: [
-    { label: 'Inicio', href: '/', description: 'Página principal' },
-    { label: 'Ejemplo SSR', href: '/ejemplo-ssr/', description: 'Página renderizada en servidor' },
+  contact: {
+    phoneDisplay: '+58 414-820-9860',
+    phoneTel: '+584148209860',
+    whatsappUrl: `https://wa.me/${whatsappNumber}?text=Hola,%20quiero%20hacer%20una%20consulta%20legal`,
+    email: 'juridicasdigital@gmail.com',
+    city: 'Caracas',
+    region: 'Distrito Capital',
+    country: 'VE',
+    hours: '24 horas, los 7 días de la semana',
+  },
+
+  /** Backend de formularios (repo `backend`). Ver docs en rapo84/backend → docs/guias-frontend. */
+  forms: {
+    apiUrl: 'https://backend.mv-robertoalvarado.workers.dev',
+    slug: 'juridicas-digital',
+    /** Clave PÚBLICA de Turnstile (la secreta vive solo en el backend). En desarrollo se usa la de prueba. */
+    turnstileSiteKey: '0x4AAAAAAG4EV4zPgh7Qq5Fy',
+  },
+
+  social: [
+    { id: 'instagram', label: 'Instagram', handle: '@juridicas_digital', href: 'https://instagram.com/juridicas_digital' },
+    { id: 'telegram', label: 'Telegram', handle: 't.me/JuridicasDigital', href: 'https://t.me/JuridicasDigital' },
+    { id: 'threads', label: 'Threads', handle: '@juridicas_digital', href: 'https://www.threads.net/@juridicas_digital' },
   ],
 
-  /** Resumen del sitio para /llms.txt (opcional, experimental). */
-  llmsSummary: 'Resumen de una o dos frases sobre qué es este sitio y para quién.',
+  nav: [
+    { label: 'Inicio', href: '/', description: 'Portada: quiénes somos y cómo ayudamos' },
+    { label: 'Áreas', href: '/#areas', description: 'Áreas de práctica' },
+    { label: 'Temas Jurídicos', href: '/blog/', description: 'Blog con artículos de orientación jurídica' },
+    { label: 'Preguntas', href: '/#preguntas', description: 'Preguntas frecuentes' },
+    { label: 'Contacto', href: '/#contacto', description: 'Formulario, WhatsApp y datos de contacto' },
+  ],
 
-  /** true = pedir a los bots de ENTRENAMIENTO de IA que no usen tu contenido. */
+  llmsSummary:
+    'Jurídicas Digital es un equipo de abogados venezolanos especialistas en Derecho Penal, Civil, Funcionarial, Administrativo, Mercantil, Laboral y de Familia. Atiende en línea en toda Venezuela y en Caracas, 24/7, con primera consulta gratuita.',
+
   blockAiTraining: true,
-
-  /**
-   * Rutas DINÁMICAS con parámetros (p. ej. /producto/[slug]) que quieres en el
-   * sitemap: Astro no las conoce en el build, así que se listan a mano.
-   * (Las páginas SSR sin parámetros sí entran solas en el sitemap.)
-   * Ej.: ['/producto/zapatillas/', '/producto/mochila/']
-   */
   extraSitemapPaths: [] as string[],
-
-  /** Rutas que NO deben salir en el sitemap (páginas con noindex, demos, privadas). */
-  excludeSitemapPaths: ['/ejemplo-ssr/'] as string[],
+  excludeSitemapPaths: [] as string[],
 };

@@ -1,0 +1,16 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<ul class="social">
+  {
+    site.social.map((s) => (
+      <li>
+        <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label}: ${s.handle}`} title={s.label}>
+          <Icon name={s.id} size={18} />
+        </a>
+      </li>
+    ))
+  }
+</ul>

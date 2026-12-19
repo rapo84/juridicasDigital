@@ -1,0 +1,13 @@
+---
+// Imagen PLACEHOLDER (blanco y negro). Sustituir por la foto real cuando esté lista:
+// reemplaza este componente por <img src="..." alt="..."> con filter: grayscale(1).
+interface Props { label: string; ratio?: string; class?: string }
+const { label, ratio = '16 / 10', class: cls = '' } = Astro.props;
+---
+
+<figure class={`ph ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={`Imagen de referencia: ${label}`}>
+  <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+    <rect x="5" y="9" width="38" height="30" rx="2" /><circle cx="17" cy="21" r="3.500" /><path d="m5 35 12-10 9 8 7-6 10 9" />
+  </svg>
+  <figcaption>{label}</figcaption>
+</figure>

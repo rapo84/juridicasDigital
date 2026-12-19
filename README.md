@@ -1,4 +1,4 @@
-# Plantilla Astro: SEO + lectura por IA + modo mixto (estático + SSR)
+# Jurídicas Digital — web estática en Astro
 
 Plantilla limpia para empezar webs nuevas. Todo se configura en **`src/config/site.ts`**.
 

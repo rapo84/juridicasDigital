@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+---
+
+<Base title="Política de privacidad" description="Cómo Jurídicas Digital usa los datos del formulario de contacto: solo para responder tu consulta.">
+  <div class="wrap page-hero prose">
+    <h1>Política de privacidad</h1>
+    <p class="muted">Borrador pendiente de revisión por el equipo jurídico.</p>
+    <h2>Qué datos recogemos</h2>
+    <p>Nombre, teléfono o WhatsApp, correo electrónico, área del caso y una breve descripción, que nos envías voluntariamente mediante el formulario de contacto.</p>
+    <h2>Cómo se envían y se protegen</h2>
+    <p>El formulario se envía a través de un servicio propio de envío de correos, que nos entrega tu mensaje y te remite una confirmación. Para evitar el spam y los envíos automáticos usamos <strong>Cloudflare Turnstile</strong>, que comprueba en tu navegador que quien envía es una persona. Cloudflare trata esa comprobación según su <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">política de privacidad de Turnstile</a>.</p>
+    <h2>Para qué los usamos</h2>
+    <p>Los datos del formulario solo se usan para responder tu consulta. No los vendemos ni los cedemos a terceros.</p>
+    <h2>Datos sensibles</h2>
+    <p>Te pedimos no incluir datos sensibles del expediente en el formulario. Los trataremos en la consulta, bajo secreto profesional.</p>
+    <h2>Contacto</h2>
+    <p>Para consultar o eliminar tus datos escribe a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </div>
+</Base>

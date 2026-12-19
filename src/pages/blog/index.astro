@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { articles } from '../../data/content';
+---
+
+<Base title="Temas Jurídicos" description="Artículos de orientación jurídica sobre Derecho Penal y otras ramas, basados en nuestras publicaciones de Instagram.">
+  <div class="wrap page-hero">
+    <div class="rule"></div>
+    <h1>Temas <span class="metal">Jurídicos</span></h1>
+    <p class="muted" style="max-width:38rem">Orientación jurídica clara basada en nuestras publicaciones de Instagram. Es información general y no sustituye una asesoría personalizada.</p>
+  </div>
+  <div class="wrap blog-grid">
+    {
+      articles.map((a) => (
+        <div class="post">
+          <Placeholder label="Portada: publicación de Instagram" />
+          <div>
+            <span class="tag">Próximamente</span>
+            <h2>{a.title}</h2>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Base>

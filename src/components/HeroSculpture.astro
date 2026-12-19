@@ -1,0 +1,60 @@
+---
+// Hero decorativo: imagen de respaldo (siempre en el HTML) + balanza de partículas WebGL
+// que solo se activa si el dispositivo puede. Es puramente decorativo: aria-hidden.
+// Sustituir `poster` por el render real de la balanza cuando esté disponible.
+interface Props { poster?: string }
+const { poster = '/logo-placeholder.svg' } = Astro.props;
+---
+
+<jd-sculpture class="sculpture" aria-hidden="true">
+  <img class="sculpture__poster" src={poster} alt="" width="440" height="440" fetchpriority="high" decoding="async" />
+  <canvas class="sculpture__canvas"></canvas>
+</jd-sculpture>
+
+<style>
+  .sculpture { position: relative; display: block; width: min(100%, 440px); aspect-ratio: 1; margin-inline: auto; }
+  .sculpture__poster, .sculpture__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sculpture__poster { object-fit: contain; padding: 12%; filter: drop-shadow(0 0 40px rgba(201, 204, 209, 0.18)); transition: opacity 0.8s; }
+  .sculpture__canvas { opacity: 0; transition: opacity 1.2s; }
+  .sculpture.is-live .sculpture__poster { opacity: 0; }
+  .sculpture.is-live .sculpture__canvas { opacity: 1; }
+  @media (max-width: 900px) { .sculpture { width: min(70%, 280px); } }
+</style>
+
+<script>
+  import type { Sculpture } from '../scripts/sculpture';
+
+  class JdSculpture extends HTMLElement {
+    private sculpture: Sculpture | null = null;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas');
+      if (!canvas) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+      // Sin animación si el usuario la rechaza, ahorra datos o el equipo es modesto.
+      if (reduce.matches || nav.connection?.saveData || (nav.hardwareConcurrency ?? 8) <= 2) return;
+
+      const run = async () => {
+        if (this.sculpture) return;
+        const { createSculpture } = await import('../scripts/sculpture');
+        const small = matchMedia('(max-width: 800px)').matches;
+        this.sculpture = createSculpture(canvas, {
+          particles: small ? 14000 : 32000,
+          maxDpr: 1.5,
+          onFirstFrame: () => this.classList.add('is-live'),
+        });
+      };
+      // Tras la carga y con el hilo libre: no compite con el LCP.
+      const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 2000 }) : setTimeout(run, 800));
+      if (document.readyState === 'complete') idle();
+      else addEventListener('load', idle, { once: true });
+    }
+
+    disconnectedCallback() {
+      this.sculpture?.destroy();
+      this.sculpture = null;
+    }
+  }
+  if (!customElements.get('jd-sculpture')) customElements.define('jd-sculpture', JdSculpture);
+</script>

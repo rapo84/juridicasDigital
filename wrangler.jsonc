@@ -1,0 +1,9 @@
+{
+  // Web estática de Jurídicas Digital: se sirve la carpeta ./dist generada por `npm run build`.
+  "name": "juridicasdigital",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

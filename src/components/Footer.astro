@@ -1,10 +1,41 @@
 ---
 import { site } from '../config/site';
+import Social from './Social.astro';
+import Icon from './Icon.astro';
+const c = site.contact;
 ---
 
 <footer class="site-footer">
-  <p>
-    © {new Date().getFullYear()} {site.name} · <a href="/sitemap-index.xml">Sitemap</a> ·
-    <a href="/llms.txt">llms.txt</a>
-  </p>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="brand-line"><img src="/logo-placeholder.svg" alt="" width="40" height="40" /> {site.name}</p>
+      <p class="muted">{site.tagline} {site.subtitle}</p>
+      <Social />
+    </div>
+    <div>
+      <h2 class="foot-h">Contacto</h2>
+      <ul class="plain">
+        <li><Icon name="phone" size={16} /> <a href={`tel:${c.phoneTel}`}>{c.phoneDisplay}</a></li>
+        <li><Icon name="mail" size={16} /> <a href={`mailto:${c.email}`}>{c.email}</a></li>
+        <li><Icon name="pin" size={16} /> {c.city}, {c.region}</li>
+        <li><Icon name="clock" size={16} /> Atención {c.hours}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Navegación</h2>
+      <ul class="plain">
+        {site.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Legal</h2>
+      <ul class="plain">
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal-line">
+    <p>© {new Date().getFullYear()} {site.name}. La información de este sitio es orientativa y no sustituye una asesoría personalizada.</p>
+  </div>
 </footer>

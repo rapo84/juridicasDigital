@@ -1,15 +1,177 @@
 ---
-// Página ESTÁTICA (SSG): se genera en el build. Es el modo por defecto.
 import Base from '../layouts/Base.astro';
-import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import HeroSculpture from '../components/HeroSculpture.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../config/site';
+import { areas, faqs } from '../data/content';
+import { absoluteUrl, organizationJsonLd, websiteJsonLd } from '../lib/seo';
+
+const c = site.contact;
+const [penal, ...otras] = areas;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const legalJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: site.name,
+  url: absoluteUrl('/'),
+  image: absoluteUrl(site.logo),
+  telephone: c.phoneTel,
+  email: c.email,
+  areaServed: 'VE',
+  openingHours: 'Mo-Su 00:00-23:59',
+  address: { '@type': 'PostalAddress', addressLocality: c.city, addressRegion: c.region, addressCountry: c.country },
+  sameAs: site.social.map((s) => s.href),
+};
 ---
 
 <Base
-  title="Inicio"
-  description="Descripción única de la página de inicio (120-160 caracteres)."
-  jsonLd={[organizationJsonLd(), websiteJsonLd()]}
+  title="Abogados en Venezuela · Asistencia legal inmediata"
+  description={site.description}
+  jsonLd={[organizationJsonLd(), websiteJsonLd(), legalJsonLd, faqJsonLd]}
 >
-  <!-- Un único <h1> por página -->
-  <h1>Título principal</h1>
-  <p>Contenido de la página de inicio. Esta página es estática (SSG).</p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Abogados · Venezuela</p>
+        <h1><span class="metal">{site.name}</span></h1>
+        <p class="sub">{site.tagline}</p>
+        <p class="lead"><strong>{site.subtitle}</strong> Equipo de abogados especialistas. Primera consulta gratuita, en línea o en Caracas.</p>
+        <div class="cta-row">
+          <a class="btn" href={c.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> Consulta gratuita por WhatsApp</a>
+          <a class="btn btn-ghost" href="#areas">Ver áreas de práctica</a>
+        </div>
+        <ul class="plain hero-badges">
+          <li><Icon name="clock" size={16} /> Atención 24/7</li>
+          <li><Icon name="globe" size={16} /> En línea en toda Venezuela</li>
+          <li><Icon name="pin" size={16} /> Oficina en Caracas</li>
+        </ul>
+      </div>
+      <div class="hero-logo"><HeroSculpture /></div>
+    </div>
+  </section>
+
+  <section id="quienes" class="alt">
+    <div class="wrap team">
+      <div>
+        <div class="rule"></div>
+        <h2>Te acompañamos hasta la última instancia</h2>
+        <p>
+          Jurídicas Digital es un equipo de abogados especialistas en Derecho Penal, Civil, Funcionarial, Mercantil, Laboral, Administrativo y de Familia.
+          Te acompañamos desde la primera consulta hasta la última instancia: denuncias y querellas, defensas, demandas, recursos y apelaciones.
+        </p>
+        <p>Atendemos en línea en toda Venezuela y en nuestra oficina de Caracas. Atendemos las 24 horas, los 7 días de la semana, y la primera consulta es gratuita.</p>
+      </div>
+      <Placeholder label="Portada: biblioteca jurídica o escritorio con códigos y una balanza, en blanco y negro" ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Áreas de práctica</h2>
+        <p>Defensa técnica y asesoría en las ramas del derecho que más lo necesitan.</p>
+      </div>
+      <div class="areas">
+        <article class="area featured" id={penal.id}>
+          <div>
+            <span class="tag">Área principal</span>
+            <div class="ico"><Icon name={penal.icon} size={34} /></div>
+            <h3>{penal.title}</h3>
+            <p>{penal.text}</p>
+          </div>
+          <Placeholder label={penal.image} />
+        </article>
+        {
+          otras.map((a) => (
+            <article class="area" id={a.id}>
+              <div class="ico"><Icon name={a.icon} size={30} /></div>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Así trabajamos</h2>
+        <p>Un proceso claro, sin letra pequeña.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Cuéntanos tu caso</h3><p>Escríbenos por WhatsApp o usa el formulario. Primera consulta gratuita.</p></li>
+        <li><h3>Analizamos tus opciones</h3><p>Revisamos tus documentos y te explicamos, sin tecnicismos, qué camino legal conviene.</p></li>
+        <li><h3>Te acompañamos</h3><p>Con honorarios acordados por escrito, asumimos tu defensa con rigor y de principio a fin.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="confianza">
+    <div class="wrap trust">
+      <div>
+        <div class="rule"></div>
+        <p class="counter metal">+21 mil</p>
+        <h2>personas siguen nuestro contenido jurídico en Instagram</h2>
+        <a class="btn btn-ghost" href={site.social[0].href} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} /> {site.social[0].handle}</a>
+      </div>
+      <div>
+        <p class="muted">Últimas publicaciones de {site.social[0].handle}</p>
+        <div class="posts">
+          {[1, 2, 3, 4, 5, 6].map((n) => <Placeholder label={`Publicación ${n}`} ratio="1" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="equipo">
+    <div class="wrap team">
+      <Placeholder label="Nuestro equipo: foto grupal en silueta o mesa de reuniones" ratio="4 / 3" />
+      <div>
+        <div class="rule"></div>
+        <h2>Nuestro equipo</h2>
+        <p class="quote">Somos un equipo de abogados especialistas en distintas ramas del derecho, comprometidos con una defensa seria, clara y oportuna.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="alt">
+    <div class="wrap contact">
+      <div>
+        <div class="rule"></div>
+        <h2>Contáctanos</h2>
+        <p class="muted">Tu primera consulta es gratuita. Escríbenos y te respondemos.</p>
+        <ul class="plain contact-list">
+          <li><Icon name="phone" size={20} /><span><a href={`tel:${c.phoneTel}`}>{c.phoneDisplay}</a><br /><small class="muted">Teléfono y WhatsApp</small></span></li>
+          <li><Icon name="mail" size={20} /><a href={`mailto:${c.email}`}>{c.email}</a></li>
+          <li><Icon name="pin" size={20} /><span>Oficina: {c.city}, {c.region}<br /><small class="muted">Atención en línea: toda Venezuela</small></span></li>
+          <li><Icon name="clock" size={20} /><span>Atención {c.hours}</span></li>
+        </ul>
+        <p style="margin-top:1.5rem"><a class="btn" href={c.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> Escribir por WhatsApp</a></p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
 </Base>

@@ -1,23 +1,46 @@
 ---
 import { site } from '../config/site';
+import Social from './Social.astro';
 
-// La ruta actual sirve para marcar el enlace activo (accesibilidad: aria-current).
 const actual = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <nav aria-label="Principal">
-    <a href="/" class="logo">{site.name}</a>
-    <ul>
-      {
-        site.nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={actual === item.href ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label={`${site.name} — inicio`}>
+      <img src="/logo-placeholder.svg" alt="" width="34" height="34" />
+      <span>Jurídicas <b>Digital</b></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={actual === item.href ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <Social />
+      <a class="btn btn-sm" href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Consulta gratis</a>
+    </nav>
+  </div>
 </header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) {
+      menu.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
