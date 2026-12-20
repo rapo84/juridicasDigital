@@ -6,7 +6,7 @@
 - Sitemap: las dinámicas (`[slug]`) van en `extraSitemapPaths`; las `noindex` en `excludeSitemapPaths`.
 - Un solo `<h1>` por página, HTML semántico, JSON-LD que coincida con el contenido visible.
 - Formulario de contacto: `src/components/ContactForm.astro`. Sigue el contrato de `docs/guias-frontend/` (JSON por `fetch`, campo `email`, Turnstile obligatorio). Nunca pongas claves secretas en el frontend. Si el backend cambia, actualiza esas guías.
-- Hero con WebGL (`HeroSculpture.astro` + `src/scripts/sculpture.ts`): decorativo y con mejora progresiva. El `<h1>` y los CTA deben seguir en el HTML estático; respeta `prefers-reduced-motion`.
+- Hero a pantalla completa con fondo (`site.hero` en `src/config/site.ts`: imagen `/hero.webp` o vídeo). El `<h1>` y los CTA deben seguir en el HTML estático; el fondo es decorativo.
 - Estilo: sobrio, negro/plateado (ver `docs/Contenido...md`, sección 9). Ningún texto promete resultados. No mostrar nombres de abogados.
 - Las imágenes son placeholders (`Placeholder.astro`) hasta recibir las originales.
 - Antes de dar por terminado un cambio: `npm run check && npm run build`.

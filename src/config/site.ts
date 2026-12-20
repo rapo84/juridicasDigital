@@ -3,7 +3,7 @@
 // =============================================================================
 // Lo usan: el layout (SEO), la cabecera/pie, robots.txt, llms.txt y el sitemap.
 
-const whatsappNumber = '584148209860';
+const whatsappNumber = '584262292862';
 
 export const site = {
   name: 'Jurídicas Digital',
@@ -20,12 +20,15 @@ export const site = {
   lang: 'es',
   ogLocale: 'es_VE',
   defaultImage: '/og-default.png',
-  logo: '/logo-placeholder.svg',
+  logo: '/logo.png',
   twitter: '',
 
+  /** Fondo del hero a pantalla completa. Rutas de /public (ej. '/hero.webp', '/hero.mp4'). Vacío = degradado. */
+  hero: { image: '/hero.webp', video: '' },
+
   contact: {
-    phoneDisplay: '+58 414-820-9860',
-    phoneTel: '+584148209860',
+    phoneDisplay: '+58 426-229-2862',
+    phoneTel: '+584262292862',
     whatsappUrl: `https://wa.me/${whatsappNumber}?text=Hola,%20quiero%20hacer%20una%20consulta%20legal`,
     email: 'juridicasdigital@gmail.com',
     city: 'Caracas',

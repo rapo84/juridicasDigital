@@ -25,10 +25,8 @@ src/
 ├── layouts/Base.astro      ← SEO técnico (title, canonical, OG, Twitter, JSON-LD), fuentes, cabecera/pie, WhatsApp flotante
 ├── components/
 │   ├── Header / Footer / Social / WhatsAppButton / Icon
-│   ├── HeroSculpture.astro ← hero decorativo: imagen de respaldo + balanza de partículas WebGL (mejora progresiva)
 │   ├── ContactForm.astro   ← formulario + Turnstile + envío con fetch al backend
 │   └── Placeholder.astro   ← imágenes PLACEHOLDER (sustituir por las reales)
-├── scripts/sculpture.ts    ← WebGL puro de la balanza; se carga con import() dinámico solo si el dispositivo puede
 ├── pages/
 │   ├── index.astro         ← portada: quiénes somos, áreas, confianza, equipo, preguntas, contacto
 │   ├── blog/index.astro    ← "Temas Jurídicos" (listado; artículos "Próximamente")
