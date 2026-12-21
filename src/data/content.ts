@@ -80,3 +80,14 @@ export const articles = [
 ];
 
 export const areaOptions = ['Penal', 'Civil', 'Funcionarial', 'Administrativo', 'Mercantil', 'Laboral', 'Familia y LOPNNA', 'Otro'];
+
+// Últimas publicaciones de Instagram (orden de la cuadrícula: izquierda→derecha, arriba→abajo).
+// Imágenes en public/redes/post-NN.webp (640×800).
+export const instagramPosts = [
+  { title: 'Delito flagrante', url: 'https://www.instagram.com/p/CBwe7x6ndub/', image: '/redes/post-01.webp' },
+  { title: 'Inspección de vehículo', url: 'https://www.instagram.com/p/CBjhCqfHoS8/', image: '/redes/post-02.webp' },
+  { title: 'Allanamiento', url: 'https://www.instagram.com/p/CBedG2dnfkB/', image: '/redes/post-03.webp' },
+  { title: 'El dolo eventual en el delito de homicidio', url: 'https://www.instagram.com/p/CBJz2QvHksY/', image: '/redes/post-04.webp' },
+  { title: 'Homicidio en la ejecución de un robo', url: 'https://www.instagram.com/p/CA3x8u8nzL8/', image: '/redes/post-05.webp' },
+  { title: 'El uso de facsímil de arma de fuego', url: 'https://www.instagram.com/p/CAysMRxHxxn/', image: '/redes/post-06.webp' },
+];

@@ -115,7 +115,9 @@ h2 { font-family: var(--f-serif); font-weight: 600; letter-spacing: 0; }
 .trust { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
 .counter { font: 800 clamp(3rem, 7vw, 5.5rem)/1 var(--f-title); }
 .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
-.posts .ph { aspect-ratio: 1; padding: .5rem; }
+.post-tile { display: block; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #0a0a0a; }
+.post-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .3s; }
+.post-tile:hover img { transform: scale(1.04); filter: brightness(1.15); }
 
 /* Pasos */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: s; list-style: none; padding: 0; margin: 0; }

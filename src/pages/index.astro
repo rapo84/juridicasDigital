@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../config/site';
-import { areas, faqs } from '../data/content';
+import { areas, faqs, instagramPosts } from '../data/content';
 import { absoluteUrl, organizationJsonLd, websiteJsonLd } from '../lib/seo';
 
 const c = site.contact;
@@ -141,7 +141,13 @@ const legalJsonLd = {
       <div class="reveal" style="--d:.15s">
         <p class="muted">Últimas publicaciones de {site.social[0].handle}</p>
         <div class="posts">
-          {[1, 2, 3, 4, 5, 6].map((n) => <Placeholder label={`Publicación ${n}`} ratio="1" />)}
+          {
+            instagramPosts.map((p) => (
+              <a class="post-tile" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} (abre la publicación en Instagram)`}>
+                <img src={p.image} alt={`Publicación de Instagram: ${p.title}`} width="640" height="800" loading="lazy" decoding="async" />
+              </a>
+            ))
+          }
         </div>
       </div>
     </div>
