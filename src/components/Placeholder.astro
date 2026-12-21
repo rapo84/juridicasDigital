@@ -1,13 +1,15 @@
 ---
 // Imagen PLACEHOLDER. Cuando llegue la foto real, pasa `src` (ruta de /public): se muestra en blanco y negro.
-interface Props { label: string; ratio?: string; class?: string; src?: string }
-const { label, ratio = '16 / 10', class: cls = '', src } = Astro.props;
+// Con `sizes`, se usa también la versión de 600 px (`nombre-600.webp`) para pantallas pequeñas.
+interface Props { label: string; ratio?: string; class?: string; src?: string; sizes?: string; w?: number; h?: number }
+const { label, ratio = '16 / 10', class: cls = '', src, sizes, w = 1200, h = 675 } = Astro.props;
+const srcset = src && sizes ? `${src.replace('.webp', '-600.webp')} 600w, ${src} ${w}w` : undefined;
 ---
 
 <figure class={`ph ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={src ? label : `Imagen de referencia: ${label}`}>
   {
     src ? (
-      <img src={src} alt="" loading="lazy" decoding="async" />
+      <img src={src} srcset={srcset} sizes={srcset ? sizes : undefined} alt="" width={w} height={h} loading="lazy" decoding="async" />
     ) : (
       <>
         <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
