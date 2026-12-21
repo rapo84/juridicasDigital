@@ -9,6 +9,9 @@ export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
 
+  // El CSS (pocos KB) va dentro del HTML: se evita una petición que bloquea el renderizado.
+  build: { inlineStylesheets: 'always' },
+
   integrations: [
     sitemap({
       // Excluye páginas con noindex u otras que no quieras en el sitemap.

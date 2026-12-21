@@ -41,7 +41,19 @@ const legalJsonLd = {
       hero.video ? (
         <video class="hero-bg" src={hero.video} poster={hero.image || undefined} autoplay muted loop playsinline aria-hidden="true" />
       ) : (
-        hero.image && <img class="hero-bg" src={hero.image} alt="" fetchpriority="high" decoding="async" />
+        hero.image && (
+          <img
+            class="hero-bg"
+            src={hero.image}
+            srcset={`${hero.image.replace('.webp', '-800.webp')} 800w, ${hero.image.replace('.webp', '-1400.webp')} 1400w, ${hero.image} 2400w`}
+            sizes="100vw"
+            alt=""
+            width="2400"
+            height="1549"
+            fetchpriority="high"
+            decoding="async"
+          />
+        )
       )
     }
     <div class="wrap hero-grid">
