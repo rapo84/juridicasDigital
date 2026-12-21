@@ -16,7 +16,7 @@ Proyecto: ____________________  Dominio: ____________________  Fecha: __________
 
 ## 1. Contenido visible para crawlers y bots de IA
 - [ ] El contenido real está en el HTML inicial (SSG o SSR), no solo tras ejecutar JavaScript.
-- [ ] Comprobado con `curl -s -A "OAI-SearchBot/1.3" https://tudominio.com/ | grep -o '<h1[^>]*>.*</h1>'` (el `<h1>` y los textos clave aparecen).
+- [ ] Comprobado con `curl -s -A "OAI-SearchBot/1.3" https://tudominio.com/ | grep -o '<h1[^>]*>.*</h1>'` (el `<h1>` y los textos clave aparecen). En Windows PowerShell no existe `grep`: ver el comando equivalente en el README.
 - [ ] Comprobado con "Ver código fuente" (Ctrl+U) en el navegador.
 - [ ] Nada importante depende de JavaScript para aparecer. Los efectos (por ejemplo, aparición al hacer scroll) ocultan el contenido **solo si JavaScript está activo**; sin JS todo se ve.
 

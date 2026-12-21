@@ -5,7 +5,7 @@ Web de **Jurídicas Digital** (@juridicas_digital): equipo de abogados en Venezu
 - **Stack:** Astro 7, 100 % **estática** (sin adapter ni SSR), TypeScript. Sin librerías de UI ni de animación.
 - **Publicación:** Cloudflare Workers como archivos estáticos (`wrangler.jsonc` → `./dist`).
 - **Formulario:** envía al backend de correos (repo `rapo84/backend`) con protección Cloudflare Turnstile.
-- **Contenido fuente:** [`docs/Contenido pagina web Juridicas Digital.md`](docs/Contenido%20pagina%20web%20Juridicas%20Digital.md).
+- **Contenido:** los textos viven en `src/config/site.ts` (datos del sitio) y `src/data/content.ts` (áreas, preguntas frecuentes, publicaciones de Instagram).
 
 ## Desarrollo
 ```bash
@@ -26,15 +26,17 @@ src/
 ├── components/
 │   ├── Header / Footer / Social / WhatsAppButton / Icon
 │   ├── ContactForm.astro   ← formulario + Turnstile + envío con fetch al backend
-│   └── Placeholder.astro   ← imágenes PLACEHOLDER (sustituir por las reales)
+│   └── Placeholder.astro   ← imagen de sección: foto real (`src`) o placeholder si no hay foto
 ├── pages/
-│   ├── index.astro         ← portada: quiénes somos, áreas, confianza, equipo, preguntas, contacto
-│   ├── blog/index.astro    ← "Temas Jurídicos" (listado; artículos "Próximamente")
-│   ├── aviso-legal/ · privacidad/ ← BORRADORES pendientes de revisión jurídica
+│   ├── index.astro         ← portada: hero, quiénes somos, áreas, confianza, equipo, preguntas, contacto
+│   ├── _blog/index.astro   ← blog OCULTO (el guion bajo evita que se publique); ver AGENTS.md para reactivarlo
+│   ├── aviso-legal/ · privacidad/ ← textos genéricos; conviene que los revise el cliente
 │   ├── 404.astro · robots.txt.ts · llms.txt.ts
-└── styles/global.css       ← paleta negro/plateado, tipografías (Montserrat, Playfair Display, Inter)
+├── scripts/ui.ts           ← efectos mínimos: cabecera al hacer scroll y aparición suave de bloques
+└── styles/                 ← global.css (paleta negro/plateado) y fonts.css (fuentes propias en public/fonts)
+public/                     ← logos, favicon, fotos, `_headers` (seguridad y caché en Cloudflare)
 docs/
-├── Contenido pagina web Juridicas Digital.md ← textos, datos de contacto, paleta, imágenes por sección
+├── CHECKLIST-web.md        ← checklist de revisión antes de entregar una web
 └── guias-frontend/         ← guías del backend (copia): formularios.md, turnstile.md, README.md
 wrangler.jsonc              ← despliegue como assets estáticos
 ```
@@ -53,12 +55,25 @@ Contrato con el backend en [`docs/guias-frontend/formularios.md`](docs/guias-fro
 - Dominio: `juridicasdigital.com` y `www.juridicasdigital.com` (Settings → Domains & Routes).
 
 ## Pendientes conocidos
-- Logos oficiales (balanza, medalla, monograma JD → favicon y `og-default.png`) y fotos por sección: hoy son placeholders.
-- Artículos del blog (11 temas) por migrar desde Instagram; aviso legal y privacidad por revisar.
-- Perfil de Empresa de Google y enlace de reseñas; publicaciones reales de Instagram en el bloque de confianza.
-- Enlaces de Telegram y Threads construidos a partir de los usuarios del documento: verificar.
+- Artículos del blog (11 temas) esperando información del cliente; el blog está oculto hasta entonces.
+- Revisión de los textos de aviso legal y privacidad por parte del cliente.
+- Perfil de Empresa de Google y enlace de reseñas.
+- Seguridad: faltan `Strict-Transport-Security` y `Content-Security-Policy` (ver `public/_headers`).
+
+## Licencias y créditos
+- **Código:** licencia [MIT](LICENSE).
+- **Marca, logotipos, textos e imágenes de Jurídicas Digital:** propiedad del cliente. Se publican con su permiso y **no** están cubiertos por la licencia MIT: no los reutilices sin autorización.
+- **Fotos de las áreas y de la sección "acompañamiento":** generadas con inteligencia artificial.
+- **Fondo del hero** (`public/hero*.webp`): foto de columnas de [Pixabay](https://pixabay.com/es/photos/columnas-sal%C3%B3n-con-pilares-roca-8171283/), bajo la [Licencia de Contenido de Pixabay](https://pixabay.com/es/service/license-summary/). Se ha redimensionado y optimizado.
+- **Fuentes:** Inter, Montserrat y Playfair Display (SIL Open Font License), servidas desde `public/fonts`.
 
 ## Comprobar lo que ve un crawler (sin JavaScript)
+Linux, macOS o Git Bash:
 ```bash
 curl -s -A "OAI-SearchBot/1.3" http://localhost:4321/ | grep -o '<h1[^>]*>.*</h1>'
 ```
+Windows PowerShell (`grep` no existe ahí; usa `curl.exe`):
+```powershell
+curl.exe -s -A "OAI-SearchBot/1.3" http://localhost:4321/ | Select-String -Pattern '<h1[^>]*>.*?</h1>' -AllMatches | ForEach-Object { $_.Matches.Value }
+```
+Para la web publicada, cambia la URL por `https://www.juridicasdigital.com/`.

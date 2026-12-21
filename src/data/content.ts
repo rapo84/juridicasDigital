@@ -1,4 +1,4 @@
-// Contenido de la web (fuente: docs/Contenido pagina web Juridicas Digital.md)
+// Contenido de la web: áreas de práctica, preguntas frecuentes, temas del blog y publicaciones de Instagram.
 
 export const areas = [
   {
