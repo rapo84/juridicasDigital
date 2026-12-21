@@ -15,7 +15,7 @@ export const site = {
   subtitle: 'Asistencia legal inmediata.',
 
   description:
-    'Equipo de abogados especialistas en Derecho Penal, Civil, Funcionarial, Mercantil, Laboral, Administrativo y de Familia. Primera consulta gratuita, en línea o en Caracas.',
+    'Abogados especialistas en Derecho Penal, Civil, Funcionarial, Mercantil, Laboral, Administrativo y de Familia. Primera consulta gratuita, en línea o en Caracas.',
 
   lang: 'es',
   ogLocale: 'es_VE',
