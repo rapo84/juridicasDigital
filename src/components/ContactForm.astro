@@ -17,6 +17,7 @@ const endpoint = `${apiUrl}/clients/${site.forms.slug}/forms`;
 
 <form class="card" id="form-contacto" data-endpoint={endpoint}>
   <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name" maxlength="100" /></label>
+  <label>Documento de identidad<input name="Documento de identidad" required autocomplete="off" maxlength="30" placeholder="Ej. V-12345678" /></label>
   <label>Teléfono o WhatsApp<input name="Teléfono o WhatsApp" type="tel" required autocomplete="tel" maxlength="40" /></label>
   <label>Correo electrónico<input name="email" type="email" required autocomplete="email" maxlength="150" /></label>
   <label>Área del caso
