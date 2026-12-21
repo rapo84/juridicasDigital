@@ -3,6 +3,8 @@
 export const areas = [
   {
     id: 'penal',
+    photo: '/areas/penal.webp',
+    alt: 'Abogado revisando documentos en una sala de tribunal',
     title: 'Derecho Penal',
     featured: true,
     icon: 'scale',
@@ -11,6 +13,8 @@ export const areas = [
   },
   {
     id: 'civil',
+    photo: '/areas/civil.webp',
+    alt: 'Abogado atendiendo a una clienta en su oficina',
     title: 'Derecho Civil',
     icon: 'doc',
     image: 'Firma de un contrato o llaves de un inmueble',
@@ -18,6 +22,8 @@ export const areas = [
   },
   {
     id: 'funcionarial',
+    photo: '/areas/funcionarial.webp',
+    alt: 'Abogado asesorando a dos funcionarios policiales',
     title: 'Derecho Funcionarial',
     icon: 'badge',
     image: 'Expediente con sellos sobre un escritorio',
@@ -25,6 +31,8 @@ export const areas = [
   },
   {
     id: 'administrativo',
+    photo: '/areas/administrativo.webp',
+    alt: 'Abogado firmando un expediente sobre su escritorio',
     title: 'Derecho Administrativo',
     icon: 'building',
     image: 'Fachada de edificio público con columnas',
@@ -32,6 +40,8 @@ export const areas = [
   },
   {
     id: 'mercantil',
+    photo: '/areas/mercantil.webp',
+    alt: 'Abogado firmando un contrato',
     title: 'Derecho Mercantil',
     icon: 'briefcase',
     image: 'Reunión de negocios en una oficina',
@@ -39,6 +49,8 @@ export const areas = [
   },
   {
     id: 'laboral',
+    photo: '/areas/laboral.webp',
+    alt: 'Contrato de trabajo sobre un escritorio',
     title: 'Derecho Laboral',
     icon: 'hammer',
     image: 'Persona revisando un recibo de pago',
@@ -46,6 +58,8 @@ export const areas = [
   },
   {
     id: 'familia',
+    photo: '/areas/familia.webp',
+    alt: 'Familia jugando en la sala de su casa',
     title: 'Familia y LOPNNA',
     icon: 'family',
     image: 'Manos de un adulto y un niño, sin rostros',

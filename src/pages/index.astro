@@ -66,7 +66,7 @@ const legalJsonLd = {
   <section id="quienes" class="glow">
     <div class="wrap about">
       <div class="about-media reveal">
-        <Placeholder label="Portada: biblioteca jurídica o escritorio con códigos y una balanza, en blanco y negro" ratio="4 / 3" />
+        <Placeholder label="Abogado caminando por el pasillo de un edificio de justicia" src="/acompanamiento.webp" ratio="4 / 3" />
         <div class="stats">
           <p><strong>24/7</strong><span>Atención</span></p>
           <p><strong>7</strong><span>Áreas de práctica</span></p>
@@ -93,7 +93,7 @@ const legalJsonLd = {
         <p>Defensa técnica y asesoría en las ramas del derecho que más lo necesitan.</p>
       </div>
       <article class="area-feature reveal" id={penal.id}>
-        <div class="af-media"><Placeholder label={penal.image} ratio="16 / 10" /></div>
+        <div class="af-media"><Placeholder label={penal.alt} src={penal.photo} ratio="16 / 10" /></div>
         <div class="af-panel">
           <span class="tag">Área principal</span>
           <h3>{penal.title}</h3>
@@ -107,7 +107,7 @@ const legalJsonLd = {
               <span class="num">0{i + 2}</span>
               <h3>{a.title}</h3>
               <p>{a.text}</p>
-              <Placeholder label={a.image} ratio="4 / 5" />
+              <Placeholder label={a.alt} src={a.photo} ratio="4 / 3" />
             </article>
           ))
         }
