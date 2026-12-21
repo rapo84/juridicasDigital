@@ -1,5 +1,7 @@
 # Jurídicas Digital — web
 
+🌐 **Web en producción: [www.juridicasdigital.com](https://www.juridicasdigital.com/)**
+
 Web de **Jurídicas Digital** (@juridicas_digital): equipo de abogados en Venezuela, atención en línea y en Caracas, 24/7, primera consulta gratuita.
 
 - **Stack:** Astro 7, 100 % **estática** (sin adapter ni SSR), TypeScript. Sin librerías de UI ni de animación.
