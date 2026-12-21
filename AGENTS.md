@@ -11,3 +11,4 @@
 - Las imágenes son placeholders (`Placeholder.astro`) hasta recibir las originales.
 - Antes de dar por terminado un cambio: `npm run check && npm run build`.
 - Documentación: https://docs.astro.build
+- **Blog oculto**: el código vive en `src/pages/_blog/` (el guion bajo hace que Astro no lo publique: ni página, ni sitemap, ni llms.txt). Para reactivarlo: renombrar a `src/pages/blog/` y descomentar la entrada 'Temas Jurídicos' en `nav` de `src/config/site.ts`.

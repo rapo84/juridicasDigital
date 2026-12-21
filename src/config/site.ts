@@ -54,7 +54,8 @@ export const site = {
   nav: [
     { label: 'Inicio', href: '/', description: 'Portada: quiénes somos y cómo ayudamos' },
     { label: 'Áreas', href: '/#areas', description: 'Áreas de práctica' },
-    { label: 'Temas Jurídicos', href: '/blog/', description: 'Blog con artículos de orientación jurídica' },
+    // BLOG OCULTO hasta tener contenido. Para reactivarlo: renombra src/pages/_blog → src/pages/blog y descomenta esta línea.
+    // { label: 'Temas Jurídicos', href: '/blog/', description: 'Blog con artículos de orientación jurídica' },
     { label: 'Preguntas', href: '/#preguntas', description: 'Preguntas frecuentes' },
     { label: 'Contacto', href: '/#contacto', description: 'Formulario, WhatsApp y datos de contacto' },
   ],
