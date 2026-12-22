@@ -2,7 +2,8 @@
 # Documentación: https://developers.cloudflare.com/workers/static-assets/headers/
 # Una sola "*" por regla; si varias reglas coinciden, sus cabeceras se suman.
 # No incluye Content-Security-Policy a propósito: hay que ajustarla a Turnstile y al backend
-# de formularios y probarla antes de activarla. HSTS se activa desde el panel de Cloudflare.
+# de formularios y probarla antes de activarla. HSTS va aquí abajo con 1 día de prueba (subirlo
+# a 1 año cuando se confirme que todo funciona). No lo actives también desde el panel de Cloudflare.
 
 # Seguridad: todas las páginas y archivos
 /*
@@ -10,6 +11,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=86400
 
 # Archivos con huella en el nombre (cambian de URL al cambiar): caché de 1 año
 /_astro/*

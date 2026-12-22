@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areas, articles } from '../../data/content';
+
+const nombreArea = (id: string) => areas.find((a) => a.id === id)?.title ?? '';
+---
+
+<Base title="Temas Jurídicos" description="Artículos de orientación jurídica sobre Derecho Penal, Laboral, Familia y otras ramas del derecho venezolano.">
+  <div class="wrap page-hero">
+    <div class="rule"></div>
+    <h1>Temas <span class="metal">Jurídicos</span></h1>
+    <p class="muted" style="max-width:38rem">Orientación jurídica clara sobre el derecho venezolano. Es información general y no sustituye una asesoría personalizada.</p>
+  </div>
+  <div class="wrap blog-grid">
+    {
+      articles.map((a) => (
+        <a class="post" href={`/temas-juridicos/${a.slug}/`}>
+          <div>
+            <span class="tag">{nombreArea(a.area)}</span>
+            <h2>{a.title}</h2>
+            <p class="muted">{a.description}</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Base>

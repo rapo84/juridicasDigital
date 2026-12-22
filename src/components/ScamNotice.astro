@@ -1,0 +1,11 @@
+---
+// Aviso contra estafadores: pie de página, sección de contacto y bajo el formulario.
+import { site } from '../config/site';
+const c = site.contact;
+---
+
+<p class="scam-notice" role="note">
+  <strong>⚠️ Atención:</strong> {site.name} solo atiende por el {c.phoneDisplay} y el correo <a href={`mailto:${c.email}`}>{c.email}</a>.
+  Nunca pedimos pagos para “cerrar casos” ni para “liberar” a un detenido, ni a nombre de funcionarios.
+  Si alguien te escribe en nuestro nombre desde otro número, no pagues y avísanos.
+</p>

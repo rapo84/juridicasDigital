@@ -31,7 +31,8 @@ src/
 │   └── Placeholder.astro   ← imagen de sección: foto real (`src`) o placeholder si no hay foto
 ├── pages/
 │   ├── index.astro         ← portada: hero, quiénes somos, áreas, confianza, equipo, preguntas, contacto
-│   ├── _blog/index.astro   ← blog OCULTO (el guion bajo evita que se publique); ver AGENTS.md para reactivarlo
+│   ├── temas-juridicos/    ← blog «Temas Jurídicos» (índice y artículos)
+│   ├── [area]/index.astro  ← una página por área de práctica
 │   ├── aviso-legal/ · privacidad/ ← textos genéricos; conviene que los revise el cliente
 │   ├── 404.astro · robots.txt.ts · llms.txt.ts
 ├── scripts/ui.ts           ← efectos mínimos: cabecera al hacer scroll y aparición suave de bloques
@@ -57,7 +58,7 @@ Contrato con el backend en [`docs/guias-frontend/formularios.md`](docs/guias-fro
 - Dominio: `juridicasdigital.com` y `www.juridicasdigital.com` (Settings → Domains & Routes).
 
 ## Pendientes conocidos
-- Artículos del blog (11 temas) esperando información del cliente; el blog está oculto hasta entonces.
+- Instagram: las 6 publicaciones de la cuadrícula siguen siendo las antiguas (no hay recientes); cabeceras HSTS y CSP pendientes de decisión.
 - Revisión de los textos de aviso legal y privacidad por parte del cliente.
 - Perfil de Empresa de Google y enlace de reseñas.
 - Seguridad: faltan `Strict-Transport-Security` y `Content-Security-Policy` (ver `public/_headers`).

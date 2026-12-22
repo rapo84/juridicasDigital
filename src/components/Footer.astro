@@ -2,6 +2,7 @@
 import { site } from '../config/site';
 import Social from './Social.astro';
 import Icon from './Icon.astro';
+import ScamNotice from './ScamNotice.astro';
 const c = site.contact;
 ---
 
@@ -35,6 +36,7 @@ const c = site.contact;
       </ul>
     </div>
   </div>
+  <div class="wrap"><ScamNotice /></div>
   <div class="wrap legal-line">
     <p>© {new Date().getFullYear()} {site.name}. La información de este sitio es orientativa y no sustituye una asesoría personalizada.</p>
   </div>
