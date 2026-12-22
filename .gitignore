@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# Wrangler (caché y estado local de `wrangler dev`)
+.wrangler/
+
 # generated types
 .astro/
 

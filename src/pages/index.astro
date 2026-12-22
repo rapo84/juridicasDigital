@@ -4,7 +4,8 @@ import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../config/site';
-import { areas, faqs, instagramPosts } from '../data/content';
+import { areas, faqs, exteriorTopics, instagramPosts } from '../data/content';
+import ScamNotice from '../components/ScamNotice.astro';
 import { absoluteUrl, organizationJsonLd, websiteJsonLd } from '../lib/seo';
 
 const c = site.contact;
@@ -24,7 +25,7 @@ const legalJsonLd = {
   image: absoluteUrl(site.logo),
   telephone: c.phoneTel,
   email: c.email,
-  areaServed: 'VE',
+  areaServed: ['VE', { '@type': 'Place', name: 'Atención en línea a venezolanos en el exterior' }],
   openingHours: 'Mo-Su 00:00-23:59',
   address: { '@type': 'PostalAddress', addressLocality: c.city, addressRegion: c.region, addressCountry: c.country },
   sameAs: site.social.map((s) => s.href),
@@ -67,8 +68,8 @@ const legalJsonLd = {
           <a class="btn btn-ghost" href="#areas">Ver áreas de práctica</a>
         </div>
         <ul class="plain hero-badges">
-          <li><Icon name="clock" size={16} /> Atención 24/7</li>
-          <li><Icon name="globe" size={16} /> En línea en toda Venezuela</li>
+          <li><Icon name="clock" size={16} /> Atención 24/7 (hora de Venezuela)</li>
+          <li><Icon name="globe" size={16} /> En línea en Venezuela y el exterior</li>
           <li><Icon name="pin" size={16} /> Oficina en Caracas</li>
         </ul>
       </div>
@@ -78,7 +79,7 @@ const legalJsonLd = {
   <section id="quienes" class="glow">
     <div class="wrap about">
       <div class="about-media reveal">
-        <Placeholder label="Abogado caminando por el pasillo de un edificio de justicia" src="/acompanamiento.webp" ratio="4 / 3" sizes="(min-width: 900px) 48vw, 92vw" />
+        <Placeholder label="Abogado de Jurídicas Digital acompañando a un cliente en una consulta" src="/acompanamiento.webp" ratio="4 / 3" sizes="(min-width: 900px) 48vw, 92vw" />
         <div class="stats">
           <p><strong>24/7</strong><span>Atención</span></p>
           <p><strong>7</strong><span>Áreas de práctica</span></p>
@@ -92,7 +93,7 @@ const legalJsonLd = {
           Jurídicas Digital es un equipo de abogados especialistas en Derecho Penal, Civil, Funcionarial, Mercantil, Laboral, Administrativo y de Familia.
           Te acompañamos desde la primera consulta hasta la última instancia: denuncias y querellas, defensas, demandas, recursos y apelaciones.
         </p>
-        <p>Atendemos en línea en toda Venezuela y en nuestra oficina de Caracas. Atendemos las 24 horas, los 7 días de la semana, y la primera consulta es gratuita.</p>
+        <p>Atendemos en línea en Venezuela y el exterior, y en nuestra oficina de Caracas. Atendemos las 24 horas, los 7 días de la semana (hora de Venezuela), y la primera consulta es gratuita.</p>
       </div>
     </div>
   </section>
@@ -108,8 +109,9 @@ const legalJsonLd = {
         <div class="af-media"><Placeholder label={penal.alt} src={penal.photo} ratio="16 / 10" sizes="(min-width: 900px) 62vw, 92vw" /></div>
         <div class="af-panel">
           <span class="tag">Área principal</span>
-          <h3>{penal.title}</h3>
+          <h3><a href={`/${penal.slug}/`}>{penal.title}</a></h3>
           <p>{penal.text}</p>
+          <p><a class="more" href={`/${penal.slug}/`}>Ver servicios y artículos →</a></p>
         </div>
       </article>
       <div class="stairs">
@@ -117,12 +119,33 @@ const legalJsonLd = {
           otras.map((a, i) => (
             <article class="area reveal" id={a.id} style={`--d:${(i % 3) * 0.12}s`}>
               <span class="num">0{i + 2}</span>
-              <h3>{a.title}</h3>
+              <h3><a href={`/${a.slug}/`}>{a.title}</a></h3>
               <p>{a.text}</p>
+              <p><a class="more" href={`/${a.slug}/`}>Ver servicios y artículos →</a></p>
               <Placeholder label={a.alt} src={a.photo} ratio="4 / 3" sizes="(min-width: 900px) 30vw, (min-width: 600px) 45vw, 92vw" />
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section id="exterior" class="glow">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="rule"></div>
+        <p class="tag">Venezolanos en el exterior</p>
+        <h2>¿Vives fuera de Venezuela? Resolvemos tu asunto legal aquí, sin que tengas que viajar.</h2>
+        <p>Si vives en otro país y tienes un asunto pendiente en Venezuela, te atendemos en línea por WhatsApp, videollamada o correo. Tú nos das las instrucciones y nosotros actuamos ante los tribunales y organismos venezolanos.</p>
+      </div>
+      <div class="reveal">
+        <h3>Lo que más nos consultan</h3>
+        <ul class="exterior-list">
+          {exteriorTopics.map((x) => <li><strong>{x.t}</strong> {x.d}</li>)}
+        </ul>
+        <p><strong>Horario y pagos:</strong> atención 24 horas, los 7 días (hora de Venezuela, GMT-4). Cobramos en dólares o bolívares por Zelle, Pago Móvil o Binance.</p>
+        <p class="muted">Ejercemos derecho venezolano. Si tu asunto debe resolverse según las leyes de otro país, te lo diremos desde la primera consulta.</p>
+        <p class="cta-row"><a class="btn" href={c.whatsappExteriorUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> Consulta gratis desde el exterior</a></p>
       </div>
     </div>
   </section>
@@ -194,12 +217,13 @@ const legalJsonLd = {
         <ul class="plain contact-list">
           <li><Icon name="phone" size={20} /><span><a href={`tel:${c.phoneTel}`}>{c.phoneDisplay}</a><br /><small class="muted">Teléfono y WhatsApp</small></span></li>
           <li><Icon name="mail" size={20} /><a href={`mailto:${c.email}`}>{c.email}</a></li>
-          <li><Icon name="pin" size={20} /><span>Oficina: {c.city}, {c.region}<br /><small class="muted">Atención en línea: toda Venezuela</small></span></li>
+          <li><Icon name="pin" size={20} /><span>Oficina: {c.city}, {c.region}<br /><small class="muted">Atención en línea: Venezuela y el exterior</small></span></li>
           <li><Icon name="clock" size={20} /><span>Atención {c.hours}</span></li>
         </ul>
         <p style="margin-top:1.5rem"><a class="btn" href={c.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> Escribir por WhatsApp</a></p>
+        <ScamNotice />
       </div>
-      <div class="reveal" style="--d:.15s"><ContactForm /></div>
+      <div class="reveal" style="--d:.15s"><ContactForm /><ScamNotice /></div>
     </div>
   </section>
 </Base>
