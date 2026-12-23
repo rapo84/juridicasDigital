@@ -3,8 +3,7 @@
 # Una sola "*" por regla; si varias reglas coinciden, sus cabeceras se suman.
 # La Content-Security-Policy está ACTIVA (probada antes como Report-Only, sin avisos). Si algo se rompe,
 # volver a Content-Security-Policy-Report-Only para diagnosticar.
-# Si cambia el backend de formularios, actualizar su URL en connect-src. HSTS va aquí abajo con 1 día de prueba (subirlo
-# a 1 año cuando se confirme que todo funciona). No lo actives también desde el panel de Cloudflare.
+# Si cambia el backend de formularios, actualizar su URL en connect-src. HSTS va aquí abajo con 6 meses (15552000 s). No lo actives también desde el panel de Cloudflare.
 
 # Seguridad: todas las páginas y archivos
 /*
@@ -12,7 +11,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Strict-Transport-Security: max-age=86400
+  Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://backend.mv-robertoalvarado.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'
 
 # Archivos con huella en el nombre (cambian de URL al cambiar): caché de 1 año
